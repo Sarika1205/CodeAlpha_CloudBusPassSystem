@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Bus Passes</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Route</th>
+            <th>Pass Type</th>
+            <th>Fare</th>
+            <th>Status</th>
+            <th>Applied On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in passes %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.route.source }} → {{ p.route.destination }}</td>
+            <td>{{ p.pass_type.name }}</td>
+            <td>₹{{ p.fare }}</td>
+            <td>{{ p.status }}</td>
+            <td>{{ p.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

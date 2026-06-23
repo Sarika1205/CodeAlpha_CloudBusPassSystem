@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Route</th>
+            <th>Pass Type</th>
+            <th>Fare</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in passes %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.user.name }}</td>
+            <td>{{ p.route.source }} → {{ p.route.destination }}</td>
+            <td>{{ p.pass_type.name }}</td>
+            <td>₹{{ p.fare }}</td>
+            <td>{{ p.status }}</td>
+            <td>
+                {% if p.status == "Pending" %}
+                    <a href="/approve/{{ p.id }}" class="btn btn-success btn-sm">Approve</a>
+                    <a href="/reject/{{ p.id }}" class="btn btn-danger btn-sm">Reject</a>
+                {% else %}
+                    <span class="text-muted">No action needed</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

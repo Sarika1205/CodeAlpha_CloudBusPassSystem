@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Apply for Bus Pass</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Select Route</label>
+        <select name="route_id" class="form-control" required>
+            {% for route in routes %}
+                <option value="{{ route.id }}">
+                    {{ route.source }} → {{ route.destination }} (Base Fare ₹{{ route.base_fare }})
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Select Pass Type</label>
+        <select name="pass_type_id" class="form-control" required>
+            {% for p in pass_types %}
+                <option value="{{ p.id }}">
+                    {{ p.name }} ({{ p.duration_days }} days)
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Submit Application</button>
+</form>
+{% endblock %}

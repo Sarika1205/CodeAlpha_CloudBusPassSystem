@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Welcome, {{ session.get('user_name') }}</h2>
+<p>Apply for bus passes and track approval status online.</p>
+
+<a href="/apply-pass" class="btn btn-success">Apply for Bus Pass</a>
+<a href="/my-passes" class="btn btn-primary">View My Passes</a>
+{% endblock %}
